@@ -2066,6 +2066,189 @@
       cursor: pointer;
     }
     .next-alt-btn:active { transform: scale(0.98); }
+
+    /* ── 6주 완주 축하 & 4대 운동 1RM 재측정 오버레이 ── */
+    .prog-done-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      border: 1px solid #F59E0B;
+      color: #78350F;
+      margin-bottom: 12px;
+    }
+    .prog-done-banner strong { font-size: 16px; font-weight: 800; }
+    .prog-done-banner p { margin: 0; font-size: 13px; line-height: 1.45; }
+    .prog-done-banner-btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: #B45309;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .prog-done-banner-btn:active { transform: scale(0.98); }
+
+    .rm-diff-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rm-diff-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+    }
+    .rm-diff-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .rm-diff-name { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .rm-diff-pair { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+    .rm-diff-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: #475569;
+    }
+    .rm-diff-badge.up { background: #DCFCE7; color: #15803D; }
+    .rm-diff-badge.down { background: #FEE2E2; color: #B91C1C; }
+    .rm-total-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .restart-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .restart-btn-primary {
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 12px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .restart-btn-secondary {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .restart-btn-primary:active,
+    .restart-btn-secondary:active { transform: scale(0.98); }
+
+    .retest-tip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .retest-tip {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+    }
+    .retest-tip strong { display: block; margin-bottom: 2px; font-size: 13px; color: var(--text); }
+    .retest-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+    }
+    .retest-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .retest-row-name { font-size: 14px; font-weight: 800; color: var(--text); }
+    .retest-hint { font-size: 12px; font-weight: 600; color: var(--quiet); }
+    .retest-input-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .retest-input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .retest-est-apply {
+      appearance: none;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .retest-est-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .season-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      color: #FFFFFF;
+    }
   </style>
 </head>
 <body>
@@ -2334,6 +2517,73 @@
     </div>
   </div>
 
+  <div class="finish-overlay" id="program-complete-overlay" role="dialog" aria-modal="true" aria-label="6주 프로그램 완주 축하">
+    <div class="finish-inner">
+      <div class="finish-topbar">
+        <span class="finish-top-label" id="prog-done-top-label">6주 완주 축하</span>
+        <button type="button" class="finish-close" id="close-prog-done" aria-label="닫기">✕</button>
+      </div>
+      <div id="prog-done-content"></div>
+    </div>
+  </div>
+
+  <div class="finish-overlay" id="retest-overlay" role="dialog" aria-modal="true" aria-label="4대 운동 1RM 재측정">
+    <div class="finish-inner">
+      <div class="finish-topbar">
+        <span class="finish-top-label" id="retest-top-label">새 시즌 · 4대 운동 1RM 측정</span>
+        <button type="button" class="finish-close" id="close-retest" aria-label="닫기">✕</button>
+      </div>
+      <div class="finish-hero">
+        <div class="finish-badge">🎯 새 시즌 준비</div>
+        <div>
+          <h2 class="finish-title">4대 운동 1RM을 측정해 주세요</h2>
+          <p class="finish-sub">측정값을 입력하면 기존 대비 변화를 확인한 뒤, 적응주(Intro) D1부터 새 사이클이 시작돼요.</p>
+        </div>
+      </div>
+
+      <div class="f-card">
+        <h3 class="f-card-title">📋 안전한 측정 가이드</h3>
+        <div class="retest-tip-list">
+          <div class="retest-tip">
+            <strong>1. 워밍업 &amp; 컨디션</strong>
+            빈 바 → 50%(5회) → 70%(3회) → 85%(1~2회) 순서로 충분히 예열한 뒤 측정하세요. 수면이 부족한 날은 피하는 게 좋아요.
+          </div>
+          <div class="retest-tip">
+            <strong>2. 권장 방식: 3~5회 반복 간접 측정</strong>
+            혼자 운동하거나 부상이 걱정되면 무리한 1회 최대 중량 대신 3~5회 가능한 중량으로 측정해 아래 Epley 계산기에 넣어 보세요.
+          </div>
+          <div class="retest-tip">
+            <strong>3. 측정 없이 바로 증량할 때 참고</strong>
+            상급자: 상체 +3kg / 하체 +6kg · 중급자: 상체 +4kg / 하체 +8kg 증량을 권장해요.
+          </div>
+        </div>
+      </div>
+
+      <div class="f-card">
+        <h3 class="f-card-title">🏋️ 새 4대 운동 1RM 입력</h3>
+        <div class="rm-diff-list" id="retest-lift-list"></div>
+      </div>
+
+      <div class="f-card">
+        <h3 class="f-card-title">🧮 간접 1RM 계산기 (Epley)</h3>
+        <div class="rec-row">
+          <div class="field-wrap">
+            <span class="field-label">수행 중량 (kg)</span>
+            <input type="number" step="0.5" class="field" id="retest-est-w" placeholder="예: 100" />
+          </div>
+          <div class="field-wrap">
+            <span class="field-label">반복 횟수 (회)</span>
+            <input type="number" step="1" class="field" id="retest-est-r" placeholder="예: 5" />
+          </div>
+        </div>
+        <div class="rm-calc" id="retest-est-result" style="margin-top:8px;">중량과 반복 횟수를 입력하면 추정 1RM이 나와요.</div>
+        <div class="retest-est-actions" id="retest-est-actions"></div>
+      </div>
+
+      <button type="button" class="finish-done-btn" id="btn-confirm-restart">적응주(Intro)부터 다시 시작하기</button>
+    </div>
+  </div>
+
   <div class="sheet-backdrop" id="sheet-1rm">
     <div class="sheet">
       <div class="sheet-head">
@@ -2452,6 +2702,59 @@
       const key = currentUser().prefix + "1rm_" + id;
       const v = parseFloat(localStorage.getItem(key) || "0");
       return isNaN(v) ? 0 : v;
+    }
+
+    function getStart1RM(id) {
+      const sKey = currentUser().prefix + "1rm_start_" + id;
+      const sv = parseFloat(localStorage.getItem(sKey) || "0");
+      if (!isNaN(sv) && sv > 0) return sv;
+      return get1RM(id);
+    }
+
+    function ensureStart1RMSnapshot() {
+      const prefix = currentUser().prefix;
+      LIFTS.forEach(lift => {
+        const cur = get1RM(lift.id);
+        const sKey = prefix + "1rm_start_" + lift.id;
+        const existing = parseFloat(localStorage.getItem(sKey) || "0");
+        if (cur > 0 && (!existing || isNaN(existing))) {
+          localStorage.setItem(sKey, String(cur));
+        }
+      });
+    }
+
+    function getSeasonNumber() {
+      const n = parseInt(localStorage.getItem(currentUser().prefix + "season") || "1", 10);
+      return Number.isNaN(n) || n < 1 ? 1 : n;
+    }
+
+    function getLiftEpleyBest(liftMatch) {
+      const prefix = currentUser().prefix + "log_";
+      let best = 0;
+      WEEKS.forEach(w => {
+        (PROGRAM[w.key] || []).forEach((d, di) => {
+          d.exercises.forEach((ex, ei) => {
+            if (!ex.name.includes(liftMatch)) return;
+            const raw = localStorage.getItem(`${prefix}${w.key}_${di}_${ei}`);
+            if (!raw) return;
+            try {
+              const obj = JSON.parse(raw);
+              const rows = Array.isArray(obj.rows) ? obj.rows : [];
+              const sets = Array.isArray(obj.sets) ? obj.sets : [];
+              rows.forEach((row, i) => {
+                if (!(sets[i] === true || (sets[i] && sets[i].done))) return;
+                const wt = parseFloat(row.w);
+                const rp = parseInt(row.r, 10);
+                if (wt > 0 && rp >= 1 && rp <= 15) {
+                  const est = rp === 1 ? wt : roundHalf(wt * (1 + rp / 30));
+                  if (est > best) best = est;
+                }
+              });
+            } catch (_) {}
+          });
+        });
+      });
+      return best;
     }
 
     function getTargetWeight(exName) {
@@ -2895,8 +3198,14 @@
         inp.placeholder = "실제 1RM";
         inp.value = raw || "";
         inp.addEventListener("input", () => {
+          const val = parseFloat(inp.value) || 0;
           localStorage.setItem(currentUser().prefix + "1rm_" + lift.id, inp.value);
-          render1RMValuesOnly(row, parseFloat(inp.value) || 0);
+          const sKey = currentUser().prefix + "1rm_start_" + lift.id;
+          const existingStart = parseFloat(localStorage.getItem(sKey) || "0");
+          if (val > 0 && (!existingStart || isNaN(existingStart))) {
+            localStorage.setItem(sKey, String(val));
+          }
+          render1RMValuesOnly(row, val);
           renderExercises();
         });
         top.appendChild(inp);
@@ -3370,8 +3679,18 @@
       const fbHtml = fbItems.map(f => `<div class="fb-item"><strong>${f.title}</strong>${f.text}</div>`).join("");
       const dietHtml = dietItems.map(d => `<div class="fb-item diet"><strong>${d.title}</strong>${d.text}</div>`).join("");
 
+      const isFinalDay = currentWeek === "GM369 week 6" && currentDayIdx === (PROGRAM["GM369 week 6"].length - 1);
+      const progDoneBannerHtml = isFinalDay ? `
+        <div class="prog-done-banner">
+          <strong>🏆 6주 파워빌딩 프로그램 완주!</strong>
+          <p>${userName}님, 6주차 마지막 날까지 끝내셨어요! 4대 운동 1RM 변화를 확인하고 새 시즌을 시작할지 골라 보세요.</p>
+          <button type="button" class="prog-done-banner-btn" id="btn-open-prog-done">완주 축하 · 4대 운동 1RM 변화 보기</button>
+        </div>
+      ` : "";
+
       document.getElementById("finish-top-label").textContent = `${userName} · 운동 완료 리포트`;
       document.getElementById("finish-content").innerHTML = `
+        ${progDoneBannerHtml}
         <div class="finish-hero">
           <div class="finish-badge">✨ ${pct >= 100 ? "루틴 100% 성공" : "오운완 기록 완료"}</div>
           <div>
@@ -3413,7 +3732,268 @@
           ${dietHtml}
         </div>
       `;
+      const openDoneBtn = document.getElementById("btn-open-prog-done");
+      if (openDoneBtn) {
+        openDoneBtn.addEventListener("click", () => {
+          document.getElementById("finish-overlay").classList.remove("open");
+          openProgramCompleteOverlay();
+        });
+      }
     }
+
+    function openProgramCompleteOverlay() {
+      ensureStart1RMSnapshot();
+      const userName = currentUser().name;
+      const season = getSeasonNumber();
+      let startSum = 0;
+      let curSum = 0;
+      let anyDiff = false;
+
+      const rowsHtml = LIFTS.map(lift => {
+        const sVal = getStart1RM(lift.id);
+        const cVal = get1RM(lift.id);
+        const estBest = getLiftEpleyBest(lift.match);
+        startSum += sVal;
+        curSum += cVal;
+        const diff = roundHalf(cVal - sVal);
+        if (sVal > 0 && cVal > 0 && diff !== 0) anyDiff = true;
+
+        let badgeCls = "rm-diff-badge";
+        let badgeTxt = "유지";
+        if (!sVal && !cVal) {
+          badgeTxt = "미입력";
+        } else if (diff > 0) {
+          badgeCls += " up";
+          badgeTxt = `+${diff} kg`;
+        } else if (diff < 0) {
+          badgeCls += " down";
+          badgeTxt = `${diff} kg`;
+        }
+
+        const pairTxt = (sVal || cVal)
+          ? `시작 ${sVal || "-"} kg → 현재 ${cVal || "-"} kg`
+          : "아직 1RM이 입력되지 않았어요";
+        const estTxt = estBest > 0 ? ` · 6주 내 추정 최고 ${estBest} kg` : "";
+
+        return `
+          <div class="rm-diff-row">
+            <div class="rm-diff-left">
+              <div class="rm-diff-name">${lift.name}</div>
+              <div class="rm-diff-pair">${pairTxt}${estTxt}</div>
+            </div>
+            <span class="${badgeCls}">${badgeTxt}</span>
+          </div>
+        `;
+      }).join("");
+
+      const totalDiff = roundHalf(curSum - startSum);
+      const totalDiffTxt = totalDiff > 0 ? `+${totalDiff} kg` : (totalDiff < 0 ? `${totalDiff} kg` : "±0 kg");
+      const totalBarHtml = (startSum > 0 || curSum > 0)
+        ? `<div class="rm-total-bar"><span>4대 운동 합계</span><span>${roundHalf(startSum)} → ${roundHalf(curSum)} kg (${totalDiffTxt})</span></div>`
+        : "";
+
+      const noteHtml = !anyDiff
+        ? `<div class="fb-item" style="margin-top:10px;"><strong>새 1RM을 측정해 볼까요?</strong>아직 시작과 현재 1RM이 같아요. 아래에서 <strong>네, 다시 시작할게요</strong>를 누르면 4대 운동을 새로 측정·입력하고 얼마나 늘었는지 바로 비교할 수 있어요!</div>`
+        : "";
+
+      document.getElementById("prog-done-top-label").textContent = `${userName} · 시즌 ${season} 완주`;
+      document.getElementById("prog-done-content").innerHTML = `
+        <div class="finish-hero">
+          <div class="finish-badge">🏆 6주 프로그램 완주!</div>
+          <div>
+            <h2 class="finish-title">${userName}님, 정말 대단해요!</h2>
+            <p class="finish-sub">GM369 파워빌딩 시즌 ${season} (6주차 D6) 완료를 진심으로 축하드립니다 🎉</p>
+          </div>
+        </div>
+
+        <div class="f-card">
+          <h3 class="f-card-title">📈 4대 운동 1RM 변화</h3>
+          <div class="rm-diff-list">${rowsHtml}</div>
+          ${totalBarHtml}
+          ${noteHtml}
+        </div>
+
+        <div class="f-card">
+          <h3 class="f-card-title">🔄 프로그램을 다시 시작하시겠어요?</h3>
+          <div class="fb-item"><strong>다음 단계 안내</strong>다시 시작을 선택하면 <strong>4대 운동 1RM 재측정 화면</strong>으로 이동합니다. 새 중량을 입력하면 이번 기록은 백업되고, <strong>적응주(Intro) D1</strong>부터 새롭게 시작할 수 있어요.</div>
+          <div class="restart-choice-row">
+            <button type="button" class="restart-btn-secondary" id="btn-restart-later">나중에 할게요</button>
+            <button type="button" class="restart-btn-primary" id="btn-restart-yes">네, 다시 시작할게요</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btn-restart-later").addEventListener("click", () => {
+        document.getElementById("program-complete-overlay").classList.remove("open");
+      });
+      document.getElementById("btn-restart-yes").addEventListener("click", () => {
+        document.getElementById("program-complete-overlay").classList.remove("open");
+        openRetestOverlay();
+      });
+
+      const ov = document.getElementById("program-complete-overlay");
+      ov.classList.add("open");
+      ov.scrollTop = 0;
+    }
+
+    function openRetestOverlay() {
+      ensureStart1RMSnapshot();
+      const userName = currentUser().name;
+      const list = document.getElementById("retest-lift-list");
+      document.getElementById("retest-top-label").textContent = `${userName} · 4대 운동 1RM 재측정`;
+
+      const incHint = {
+        squat: "하체 권장 +6~8 kg",
+        bench: "상체 권장 +3~4 kg",
+        dead: "하체 권장 +6~8 kg",
+        ohp: "상체 권장 +3~4 kg"
+      };
+
+      list.innerHTML = LIFTS.map(lift => {
+        const prev = get1RM(lift.id);
+        const start = getStart1RM(lift.id);
+        const estBest = getLiftEpleyBest(lift.match);
+        const hintBase = prev > 0 ? `이전 ${prev} kg` : "이전 기록 없음";
+        const hintEst = estBest > 0 ? ` · 추정 최고 ${estBest} kg` : "";
+        return `
+          <div class="retest-row" data-lift="${lift.id}">
+            <div class="retest-row-head">
+              <span class="retest-row-name">${lift.name}</span>
+              <span class="rm-diff-badge" id="retest-badge-${lift.id}">${prev > 0 ? "유지" : "입력 필요"}</span>
+            </div>
+            <div class="retest-hint">${hintBase}${hintEst} · ${incHint[lift.id] || ""}</div>
+            <div class="retest-input-line">
+              <input type="number" step="0.5" class="retest-input" id="retest-input-${lift.id}" placeholder="새 실제 1RM (kg)" value="${prev || ""}" />
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      function refreshRetestBadges() {
+        LIFTS.forEach(lift => {
+          const inp = document.getElementById("retest-input-" + lift.id);
+          const badge = document.getElementById("retest-badge-" + lift.id);
+          if (!inp || !badge) return;
+          const base = getStart1RM(lift.id) || get1RM(lift.id);
+          const nv = parseFloat(inp.value) || 0;
+          badge.className = "rm-diff-badge";
+          if (!nv) {
+            badge.textContent = "입력 필요";
+          } else if (!base) {
+            badge.textContent = `${nv} kg`;
+          } else {
+            const diff = roundHalf(nv - base);
+            if (diff > 0) {
+              badge.classList.add("up");
+              badge.textContent = `${base} → ${nv} (+${diff} kg)`;
+            } else if (diff < 0) {
+              badge.classList.add("down");
+              badge.textContent = `${base} → ${nv} (${diff} kg)`;
+            } else {
+              badge.textContent = `${nv} kg (유지)`;
+            }
+          }
+        });
+      }
+
+      LIFTS.forEach(lift => {
+        const inp = document.getElementById("retest-input-" + lift.id);
+        if (inp) inp.addEventListener("input", refreshRetestBadges);
+      });
+      refreshRetestBadges();
+
+      const ov = document.getElementById("retest-overlay");
+      ov.classList.add("open");
+      ov.scrollTop = 0;
+    }
+
+    function updateRetestEst() {
+      const w = parseFloat(document.getElementById("retest-est-w").value);
+      const r = parseFloat(document.getElementById("retest-est-r").value);
+      const box = document.getElementById("retest-est-result");
+      const actions = document.getElementById("retest-est-actions");
+      if (!w || !r || r < 1) {
+        box.textContent = "중량과 반복 횟수를 입력하면 추정 1RM이 나와요.";
+        actions.innerHTML = "";
+        return;
+      }
+      const est = r === 1 ? w : roundHalf(w * (1 + r / 30));
+      box.innerHTML = `추정 1RM: <strong>${est} kg</strong> (수행 1RM: <strong>${roundHalf(est * 0.9)} kg</strong>)`;
+      const shortNames = { squat: "Squat", bench: "Bench", dead: "Deadlift", ohp: "OHP" };
+      actions.innerHTML = LIFTS.map(l =>
+        `<button type="button" class="retest-est-apply" data-lift="${l.id}" data-val="${est}">${shortNames[l.id]}에 적용</button>`
+      ).join("");
+      actions.querySelectorAll(".retest-est-apply").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const inp = document.getElementById("retest-input-" + btn.dataset.lift);
+          if (inp) {
+            inp.value = btn.dataset.val;
+            inp.dispatchEvent(new Event("input"));
+          }
+        });
+      });
+    }
+    document.getElementById("retest-est-w").addEventListener("input", updateRetestEst);
+    document.getElementById("retest-est-r").addEventListener("input", updateRetestEst);
+
+    document.getElementById("close-prog-done").addEventListener("click", () => {
+      document.getElementById("program-complete-overlay").classList.remove("open");
+    });
+    document.getElementById("close-retest").addEventListener("click", () => {
+      document.getElementById("retest-overlay").classList.remove("open");
+    });
+
+    document.getElementById("btn-confirm-restart").addEventListener("click", () => {
+      const prefix = currentUser().prefix;
+      const oldSeason = getSeasonNumber();
+
+      // 이전 시즌 1RM 히스토리 백업
+      const snapshot = { season: oldSeason, endedAt: new Date().toISOString().slice(0, 10), lifts: {} };
+      LIFTS.forEach(lift => {
+        snapshot.lifts[lift.id] = { start: getStart1RM(lift.id), end: get1RM(lift.id) };
+      });
+      try {
+        const histKey = prefix + "season_history";
+        const hist = JSON.parse(localStorage.getItem(histKey) || "[]");
+        hist.push(snapshot);
+        localStorage.setItem(histKey, JSON.stringify(hist));
+      } catch (_) {}
+
+      // 새 1RM 저장 & 새 시즌 시작 1RM 기준 갱신
+      LIFTS.forEach(lift => {
+        const inp = document.getElementById("retest-input-" + lift.id);
+        const nv = inp ? parseFloat(inp.value) : 0;
+        const finalVal = (!Number.isNaN(nv) && nv > 0) ? nv : get1RM(lift.id);
+        if (finalVal > 0) {
+          localStorage.setItem(prefix + "1rm_" + lift.id, String(finalVal));
+          localStorage.setItem(prefix + "1rm_start_" + lift.id, String(finalVal));
+        }
+      });
+
+      // 이전 시즌 운동 로그 초기화
+      const logPrefix = prefix + "log_";
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(logPrefix)) toRemove.push(k);
+      }
+      toRemove.forEach(k => localStorage.removeItem(k));
+
+      // 시즌 번호 +1 & 적응주(Intro) D1부터 시작
+      localStorage.setItem(prefix + "season", String(oldSeason + 1));
+      currentWeek = "GM369 Intro week";
+      currentDayIdx = 0;
+      sessionStorage.setItem("gm369_week", currentWeek);
+      sessionStorage.setItem("gm369_day", "0");
+
+      document.getElementById("retest-overlay").classList.remove("open");
+      document.getElementById("program-complete-overlay").classList.remove("open");
+      document.getElementById("screen-next").classList.remove("open");
+      document.getElementById("screen-picker").classList.remove("open");
+      renderAll();
+      revealMainApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     document.getElementById("btn-finish-workout").addEventListener("click", () => {
       buildWorkoutReport();
@@ -3858,8 +4438,8 @@
         document.getElementById("next-headline").innerHTML = `오늘은 ${info.nextWeekLabel} ${info.nextDayTitle}<br>시작해 볼까요?`;
         document.getElementById("next-sub").textContent = `아직 완료된 운동 기록이 없어요. 첫 루틴부터 차근차근 기록해 보세요.`;
       } else if (info.cycled) {
-        document.getElementById("next-headline").innerHTML = `6주 완주 축하해요! 🎉<br>${info.nextWeekLabel} ${info.nextDayTitle} 차례`;
-        document.getElementById("next-sub").textContent = `최근에 ${info.lastText}까지 마치셨어요. 증량 후 새 사이클을 시작해 보세요.`;
+        document.getElementById("next-headline").innerHTML = `6주 완주 축하해요! 🎉<br>1RM 변화 확인 & 재도전`;
+        document.getElementById("next-sub").textContent = `최근에 ${info.lastText}까지 마치셨어요. 4대 운동 1RM 변화를 확인하고 새 시즌을 시작해 보세요.`;
       } else {
         document.getElementById("next-headline").innerHTML = `오늘은 ${info.nextWeekLabel} ${info.nextDayTitle}<br>할 차례예요!`;
         document.getElementById("next-sub").textContent = `최근에 ${info.lastText} (${info.lastSetsText})을 완료했어요.`;
@@ -3886,15 +4466,23 @@
       switchIntro("screen-next", "screen-who", "back");
     });
 
-    document.getElementById("btn-next-start").addEventListener("click", () => {
-      currentWeek = pendingNextTarget.weekKey;
-      currentDayIdx = pendingNextTarget.dayIdx;
-      sessionStorage.setItem("gm369_week", currentWeek);
-      sessionStorage.setItem("gm369_day", String(currentDayIdx));
-      renderAll();
-      document.getElementById("screen-next").classList.remove("open");
-      revealMainApp();
-    });
+    const nextStartBtnEl = document.getElementById("btn-next-start");
+    if (nextStartBtnEl) {
+      nextStartBtnEl.addEventListener("click", () => {
+        const info = detectLastAndNextWorkout();
+        if (info.cycled) {
+          openProgramCompleteOverlay();
+          return;
+        }
+        currentWeek = pendingNextTarget.weekKey;
+        currentDayIdx = pendingNextTarget.dayIdx;
+        sessionStorage.setItem("gm369_week", currentWeek);
+        sessionStorage.setItem("gm369_day", String(currentDayIdx));
+        renderAll();
+        document.getElementById("screen-next").classList.remove("open");
+        revealMainApp();
+      });
+    }
 
     let pickerWeekKey = currentWeek;
 
@@ -3993,6 +4581,7 @@
       renderExercises();
     }
 
+    ensureStart1RMSnapshot();
     applyUserTheme();
     setCoverMode(true);
     renderAll();
