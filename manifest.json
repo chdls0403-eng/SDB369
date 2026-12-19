@@ -1,0 +1,14 @@
+{
+  "name": "GM369 파워빌딩 루틴",
+  "short_name": "GM369",
+  "description": "스포니스 신대방점 GM369 파워빌딩 루틴 기록 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
