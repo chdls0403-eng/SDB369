@@ -1,4 +1,4 @@
-const CACHE = "gm369-v4";
+const CACHE = "gm369-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -27,7 +27,40 @@ self.addEventListener("activate", (e) => {
 });
 
 self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  const isDoc =
+    req.mode === "navigate" ||
+    req.destination === "document" ||
+    req.url.endsWith("/") ||
+    req.url.endsWith("/index.html");
+
+  if (isDoc) {
+    e.respondWith(
+      fetch(req, { cache: "no-cache" })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
+
   e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request))
+    caches.match(req).then((cached) => {
+      const net = fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || net;
+    })
   );
 });
