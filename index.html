@@ -3583,6 +3583,35 @@
           }
           rowEl.appendChild(numWrap);
 
+          const attachClearOnEdit = (inputEl) => {
+            let prevVal = "";
+            let prevPlaceholder = "";
+            let cleared = false;
+            inputEl.addEventListener("focus", () => {
+              prevVal = inputEl.value;
+              prevPlaceholder = inputEl.placeholder;
+              cleared = false;
+              if (prevVal !== "") {
+                cleared = true;
+                inputEl.placeholder = prevVal;
+                inputEl.value = "";
+              }
+            });
+            inputEl.addEventListener("input", () => {
+              if (cleared && inputEl.value !== "") {
+                cleared = false;
+              }
+            });
+            inputEl.addEventListener("blur", () => {
+              if (cleared && inputEl.value === "") {
+                inputEl.value = prevVal;
+              }
+              inputEl.placeholder = prevPlaceholder;
+              prevVal = "";
+              cleared = false;
+            });
+          };
+
           const wIn = document.createElement("input");
           wIn.type = "number";
           wIn.step = "0.5";
@@ -3590,6 +3619,7 @@
           wIn.className = "set-input" + (sIdx > 0 && rowData.autoW && rowData.w ? " auto-filled" : "");
           wIn.placeholder = target && target.kg !== null ? String(target.kg) : "kg";
           wIn.value = rowData.w || "";
+          attachClearOnEdit(wIn);
           wInputs.push(wIn);
           wIn.addEventListener("input", () => {
             const cur = getExLog(currentWeek, currentDayIdx, exIdx, ex.sets);
@@ -3622,6 +3652,7 @@
           rIn.className = "set-input" + (sIdx > 0 && rowData.autoR && rowData.r ? " auto-filled" : "");
           rIn.placeholder = repHint;
           rIn.value = rowData.r || "";
+          attachClearOnEdit(rIn);
           rInputs.push(rIn);
           rIn.addEventListener("input", () => {
             const cur = getExLog(currentWeek, currentDayIdx, exIdx, ex.sets);
