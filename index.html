@@ -394,6 +394,32 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
+    .ex-weight-badge.est {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--quiet);
+      background: var(--fill);
+      padding: 5px 10px;
+    }
+    .prev-log-chip {
+      margin-top: 6px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #475569;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 4px 8px;
+      line-height: 1.35;
+    }
+    .prev-log-chip strong {
+      color: #334155;
+      font-weight: 800;
+    }
 
 
     /* ===== Warmup / Add Set Controls ===== */
@@ -3255,6 +3281,107 @@
       return best;
     }
 
+    function baseExName(name) {
+      return String(name || "").replace(/\s*\(\d+%\).*$/, "").trim();
+    }
+
+    function roundStep(val, step) {
+      const s = step || 1;
+      const r = Math.round(val / s) * s;
+      return Math.max(s, Math.round(r * 10) / 10);
+    }
+
+    const ACCESSORY_RULES = {
+      // Lower body
+      "Leg Press / Hack Squat": { lift: "squat", ratio: 1.40, step: 2.5 },
+      "Bulgarian Split Squat": { lift: "squat", ratio: 0.16, step: 1, perHand: true },
+      "Leg Extension": { lift: "squat", ratio: 0.45, step: 2.5 },
+      "Leg Curl": { lift: "dead", ratio: 0.30, step: 2.5 },
+      "Hip Adduction Machine": { lift: "squat", ratio: 0.50, step: 2.5 },
+      "Hip Abduction Machine": { lift: "squat", ratio: 0.45, step: 2.5 },
+      // Push / Chest / Shoulders / Triceps
+      "Incline Dumbbell Press": { lift: "bench", ratio: 0.28, step: 1, perHand: true },
+      "Incline Chest Press Machine": { lift: "bench", ratio: 0.65, step: 2.5 },
+      "Pec Deck Fly Machine": { lift: "bench", ratio: 0.42, step: 2.5 },
+      "Weighted Dips": { lift: "bench", ratio: 0.20, step: 2.5 },
+      "Dips": { bodyweight: true },
+      "Seated Dumbbell Shoulder Press": { lift: "ohp", ratio: 0.30, step: 1, perHand: true },
+      "Dumbbell Lateral Raise": { lift: "ohp", ratio: 0.12, step: 1, perHand: true },
+      "Cable Rope Triceps Pushdown": { lift: "bench", ratio: 0.28, step: 2.5 },
+      "Lying Triceps Extension": { lift: "bench", ratio: 0.26, step: 1 },
+      "Triceps Kickback": { lift: "ohp", ratio: 0.13, step: 1, perHand: true },
+      // Pull / Back / Rear Delt
+      "Wide-Grip Lat Pulldown": { lift: "dead", ratio: 0.38, step: 2.5 },
+      "Underhand-Grip Lat Pulldown": { lift: "dead", ratio: 0.40, step: 2.5 },
+      "Pull-Up": { bodyweight: true },
+      "Overhand Barbell Bent-Over Row": { lift: "bench", ratio: 0.72, step: 2.5 },
+      "Dumbbell Seal Row / T-Bar Row": { lift: "bench", ratio: 0.62, step: 2.5 },
+      "Underhand-Grip Seated Cable Row": { lift: "dead", ratio: 0.36, step: 2.5 },
+      "Single-Arm Dumbbell Row": { lift: "bench", ratio: 0.32, step: 1, perHand: true },
+      "Dumbbell Pullover / Straight-Arm Pulldown": { lift: "dead", ratio: 0.18, step: 1 },
+      "Rear Delt Fly Machine": { lift: "ohp", ratio: 0.45, step: 2.5 },
+      // Biceps / Core
+      "Barbell Biceps Curl": { lift: "bench", ratio: 0.30, step: 1 },
+      "Dumbbell Hammer Curl": { lift: "bench", ratio: 0.15, step: 1, perHand: true },
+      "Cable Crunch": { lift: "dead", ratio: 0.22, step: 2.5 },
+      "Hanging Leg Raise": { bodyweight: true }
+    };
+
+    function getEstimatedWeight(exName) {
+      const rule = ACCESSORY_RULES[baseExName(exName)];
+      if (!rule) return null;
+      if (rule.bodyweight) return { bodyweight: true, kg: null, perHand: false };
+      const raw1rm = get1RM(rule.lift);
+      if (!raw1rm) return null;
+      const kg = roundStep(raw1rm * rule.ratio, rule.step || 1);
+      return { bodyweight: false, kg, perHand: !!rule.perHand, fromLift: rule.lift };
+    }
+
+    function formatPrevLogSummary(workRows) {
+      const fmt = (r) => {
+        const w = r.w !== "" ? `${r.w}kg` : "-";
+        const rep = r.r !== "" ? `×${r.r}` : "";
+        return `${w}${rep}`;
+      };
+      const items = workRows.map(fmt);
+      const allSame = items.length > 1 && items.every(x => x === items[0]);
+      if (allSame) return `${items[0]} (${items.length}세트)`;
+      if (items.length > 5) return `${items.slice(0, 5).join(" · ")} 외 ${items.length - 5}`;
+      return items.join(" · ");
+    }
+
+    function getPrevExLog(curWeekKey, curDayIdx, exName) {
+      const targetBase = baseExName(exName);
+      const curWIdx = WEEKS.findIndex(w => w.key === curWeekKey);
+      if (curWIdx < 0) return null;
+      const prefix = currentUser().prefix;
+
+      for (let wIdx = curWIdx; wIdx >= 0; wIdx--) {
+        const wk = WEEKS[wIdx];
+        const days = DATA[wk.key] || [];
+        const startD = (wIdx === curWIdx) ? (curDayIdx - 1) : (days.length - 1);
+        for (let dIdx = startD; dIdx >= 0; dIdx--) {
+          const exList = (days[dIdx] && days[dIdx].exercises) || [];
+          for (let eIdx = exList.length - 1; eIdx >= 0; eIdx--) {
+            if (baseExName(exList[eIdx].name) !== targetBase) continue;
+            const key = `${prefix}log_${wk.key}_${dIdx}_${eIdx}`;
+            let obj = null;
+            try { obj = JSON.parse(localStorage.getItem(key)); } catch (_) {}
+            if (!obj || !Array.isArray(obj.rows) || obj.rows.length === 0) continue;
+            const workRows = obj.rows.filter(r => r && r.type !== "warmup" && (String(r.w || "") !== "" || String(r.r || "") !== ""));
+            if (workRows.length === 0) continue;
+            return {
+              weekLabel: wk.label,
+              dayLabel: `D${dIdx + 1}`,
+              workRows,
+              summary: formatPrevLogSummary(workRows)
+            };
+          }
+        }
+      }
+      return null;
+    }
+
     function getTargetWeight(exName) {
       const m = exName.match(/\((\d+)%\)/);
       if (!m) return null;
@@ -3302,7 +3429,7 @@
 
     function saveExLog(logObj) {
       const { key, sets, rows } = logObj;
-      localStorage.setItem(key, JSON.stringify({ sets, rows }));
+      localStorage.setItem(key, JSON.stringify({ sets, rows, updatedAt: Date.now() }));
     }
 
     function parseRange(str) {
@@ -3513,6 +3640,9 @@
         if (warmupIndices.length > 0) tags.push(`<span class="tag warmup-tag">웜업 ${warmupDoneCount}/${warmupIndices.length}</span>`);
         if (isAllDone) tags.push('<span class="tag done">완료</span>');
 
+        const est = !target ? getEstimatedWeight(ex.name) : null;
+        const prevLog = getPrevExLog(currentWeek, currentDayIdx, ex.name);
+
         left.innerHTML = `
           <div class="ex-name-row">
             <span class="ex-name">${ex.name}</span>
@@ -3522,6 +3652,7 @@
             <span>본세트 ${workTotal}세트 × ${ex.reps}회</span>
             ${ex.rir ? `<span>RIR ${ex.rir}</span>` : ""}
           </div>
+          ${prevLog ? `<div class="prev-log-chip"><strong>지난 기록 (${prevLog.weekLabel} ${prevLog.dayLabel})</strong><span>${prevLog.summary}</span></div>` : ""}
         `;
         top.appendChild(left);
 
@@ -3529,6 +3660,15 @@
           const badge = document.createElement("div");
           badge.className = "ex-weight-badge";
           badge.textContent = target.kg !== null ? `${target.kg} kg` : "1RM 미설정";
+          top.appendChild(badge);
+        } else if (est) {
+          const badge = document.createElement("div");
+          badge.className = "ex-weight-badge est";
+          if (est.bodyweight) {
+            badge.textContent = "맨몸";
+          } else {
+            badge.textContent = `예상 ${est.kg} kg${est.perHand ? " (한쪽)" : ""}`;
+          }
           top.appendChild(badge);
         }
         card.appendChild(top);
@@ -3623,12 +3763,26 @@
             });
           };
 
+          const prevRowForSet = (!isWarmup && prevLog && prevLog.workRows.length > 0)
+            ? (prevLog.workRows[workDisplayIdx - 1] || prevLog.workRows[prevLog.workRows.length - 1])
+            : null;
+          const prevW = prevRowForSet && prevRowForSet.w !== "" ? String(prevRowForSet.w) : "";
+          const prevR = prevRowForSet && prevRowForSet.r !== "" ? String(prevRowForSet.r) : "";
+
           const wIn = document.createElement("input");
           wIn.type = "number";
           wIn.step = "0.5";
           wIn.inputMode = "decimal";
           wIn.className = "set-input" + (sIdx > 0 && rowData.autoW && rowData.w ? " auto-filled" : "");
-          wIn.placeholder = target && target.kg !== null ? String(target.kg) : "kg";
+          if (isWarmup) {
+            wIn.placeholder = target && target.kg !== null
+              ? String(roundHalf(target.kg * 0.5))
+              : (est && !est.bodyweight && est.kg !== null ? String(roundStep(est.kg * 0.5, 1)) : "kg");
+          } else {
+            wIn.placeholder = target && target.kg !== null
+              ? String(target.kg)
+              : (prevW || (est && !est.bodyweight && est.kg !== null ? String(est.kg) : (est && est.bodyweight ? "맨몸" : "kg")));
+          }
           wIn.value = rowData.w || "";
           attachClearOnEdit(wIn);
           wInputs.push(wIn);
@@ -3661,7 +3815,7 @@
           rIn.step = "1";
           rIn.inputMode = "numeric";
           rIn.className = "set-input" + (sIdx > 0 && rowData.autoR && rowData.r ? " auto-filled" : "");
-          rIn.placeholder = repHint;
+          rIn.placeholder = isWarmup ? "5" : (prevR || repHint);
           rIn.value = rowData.r || "";
           attachClearOnEdit(rIn);
           rInputs.push(rIn);
