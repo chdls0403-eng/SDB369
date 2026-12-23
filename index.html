@@ -442,8 +442,8 @@
     .set-del-btn:active { color: #E11D48; }
     .set-add-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
       margin-top: 8px;
     }
     .set-add-btn {
@@ -452,10 +452,11 @@
       background: #F8FAFC;
       color: #475569;
       border-radius: 11px;
-      padding: 9px 10px;
-      font-size: 12.5px;
+      padding: 9px 6px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
       transition: transform 90ms ease-out, background 120ms ease-out;
     }
     .set-add-btn.warmup {
@@ -467,6 +468,16 @@
       border-color: var(--accent-soft, #DBEAFE);
       background: var(--accent-tint, #F8FAFC);
       color: var(--accent, #2563EB);
+    }
+    .set-add-btn.remove {
+      border-color: #FECDD3;
+      background: #FFF1F2;
+      color: #BE123C;
+    }
+    .set-add-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
     }
     .set-add-btn:active { transform: scale(0.98); }
     .tag.warmup-tag {
@@ -3565,7 +3576,7 @@
           numEl.className = "set-num" + (isWarmup ? " warmup" : "");
           numEl.textContent = dispLabel;
           numWrap.appendChild(numEl);
-          const canDelete = isWarmup || workIndices.length > 1 && sIdx === rows.length - 1 && workIndices.length > ex.sets;
+          const canDelete = isWarmup || workIndices.length > 1;
           if (canDelete) {
             const delBtn = document.createElement("button");
             delBtn.type = "button";
@@ -3722,7 +3733,7 @@
         const addWarmupBtn = document.createElement("button");
         addWarmupBtn.type = "button";
         addWarmupBtn.className = "set-add-btn warmup";
-        addWarmupBtn.textContent = "+ 웜업 세트";
+        addWarmupBtn.textContent = "+ 웜업";
         addWarmupBtn.addEventListener("click", () => {
           const cur = getExLog(currentWeek, currentDayIdx, exIdx, ex.sets);
           let insertAt = 0;
@@ -3755,8 +3766,39 @@
           saveExLog(cur);
           renderAll();
         });
+        const removeSetBtn = document.createElement("button");
+        removeSetBtn.type = "button";
+        removeSetBtn.className = "set-add-btn remove";
+        removeSetBtn.textContent = "− 세트 빼기";
+        removeSetBtn.disabled = rows.length <= 1;
+        removeSetBtn.addEventListener("click", () => {
+          const cur = getExLog(currentWeek, currentDayIdx, exIdx, ex.sets);
+          if (cur.rows.length <= 1) return;
+          let delIdx = -1;
+          let workCount = 0;
+          let lastWorkIdx = -1;
+          for (let j = 0; j < cur.rows.length; j++) {
+            if (cur.rows[j].type !== "warmup") {
+              workCount++;
+              lastWorkIdx = j;
+            }
+          }
+          if (workCount > 1) {
+            delIdx = lastWorkIdx;
+          } else {
+            for (let j = cur.rows.length - 1; j >= 0; j--) {
+              if (cur.rows[j].type === "warmup") { delIdx = j; break; }
+            }
+          }
+          if (delIdx < 0) return;
+          cur.sets.splice(delIdx, 1);
+          cur.rows.splice(delIdx, 1);
+          saveExLog(cur);
+          renderAll();
+        });
         addRow.appendChild(addWarmupBtn);
         addRow.appendChild(addWorkBtn);
+        addRow.appendChild(removeSetBtn);
         card.appendChild(addRow);
 
         updateGuideUI(checkedArr, rows);
