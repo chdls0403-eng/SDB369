@@ -420,6 +420,106 @@
       color: #334155;
       font-weight: 800;
     }
+    .ex-swap-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--quiet);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .ex-swap-btn:active {
+      transform: scale(0.95);
+      background: var(--fill);
+      color: var(--text);
+    }
+    .tag.swapped {
+      background: #EDE9FE;
+      color: #6D28D9;
+    }
+    .ex-orig-note {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748B;
+      margin-top: 3px;
+    }
+    .swap-orig-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--quiet);
+      line-height: 1.4;
+    }
+    .swap-orig-box strong {
+      color: var(--text);
+      font-weight: 800;
+    }
+    .swap-chip-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--quiet);
+      margin-bottom: 6px;
+    }
+    .swap-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .swap-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .swap-chip:active {
+      background: var(--key-soft);
+      border-color: var(--key);
+      color: var(--key-deep);
+    }
+    .swap-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .swap-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      flex: 1;
+    }
+    .swap-btn.primary {
+      background: var(--key);
+      color: #FFFFFF;
+    }
+    .swap-btn.primary:active {
+      background: var(--key-deep);
+    }
+    .swap-btn.reset {
+      background: #F1F5F9;
+      color: #475569;
+      flex: 0.9;
+    }
+    .swap-btn.reset:active {
+      background: #E2E8F0;
+    }
 
 
     /* ===== Warmup / Add Set Controls ===== */
@@ -3133,6 +3233,28 @@
     </div>
   </div>
 
+  <div class="sheet-backdrop" id="sheet-swap">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title">운동 변경 (대체 운동)</h2>
+        <button type="button" class="icon-btn" id="close-swap" aria-label="닫기">✕</button>
+      </div>
+      <div class="swap-orig-box">원래 운동: <strong id="swap-orig-name">-</strong></div>
+      <div class="field-wrap">
+        <span class="field-label">변경할 운동 이름 (직접 입력)</span>
+        <input type="text" class="field" id="swap-custom-input" placeholder="예: 덤벨 풀오버" autocomplete="off" />
+      </div>
+      <div>
+        <div class="swap-chip-label">자주 쓰는 대체 운동 (눌러서 바로 선택)</div>
+        <div class="swap-chip-grid" id="swap-chip-grid"></div>
+      </div>
+      <div class="swap-actions">
+        <button type="button" class="swap-btn reset" id="swap-reset-btn" style="display:none;">원래대로 복원</button>
+        <button type="button" class="swap-btn primary" id="swap-apply-btn">변경 적용</button>
+      </div>
+    </div>
+  </div>
+
   <div class="sheet-backdrop" id="sheet-guide">
     <div class="sheet">
       <div class="sheet-head">
@@ -3285,6 +3407,138 @@
       return String(name || "").replace(/\s*\(\d+%\).*$/, "").trim();
     }
 
+    function getSwapKey(weekKey, dayIdx, exIdx) {
+      return `${currentUser().prefix}swap_${weekKey}_${dayIdx}_${exIdx}`;
+    }
+
+    function getSwappedExName(weekKey, dayIdx, exIdx) {
+      const val = localStorage.getItem(getSwapKey(weekKey, dayIdx, exIdx));
+      return val && val.trim() ? val.trim() : null;
+    }
+
+    function setSwappedExName(weekKey, dayIdx, exIdx, newName) {
+      const key = getSwapKey(weekKey, dayIdx, exIdx);
+      const clean = String(newName || "").trim();
+      if (!clean) {
+        localStorage.removeItem(key);
+      } else {
+        localStorage.setItem(key, clean);
+      }
+    }
+
+    function getEffectiveExName(weekKey, dayIdx, exIdx, origName) {
+      return getSwappedExName(weekKey, dayIdx, exIdx) || origName;
+    }
+
+    function getSwapSuggestions(exName) {
+      const n = String(exName || "").toLowerCase();
+      if (/pec|chest|incline|fly|press|dip|가슴|벤치|플라이/.test(n) && !/shoulder|leg/.test(n)) {
+        return [
+          "Dumbbell Pullover",
+          "Cable Crossover",
+          "Incline Dumbbell Fly",
+          "Incline Chest Press Machine",
+          "Incline Dumbbell Press",
+          "Weighted Dips",
+          "Push-Up",
+          "Pec Deck Fly Machine"
+        ];
+      }
+      if (/pull|row|lat|back|rear delt|pullover|등|로우|풀다운|풀오버/.test(n)) {
+        return [
+          "Dumbbell Pullover",
+          "Straight-Arm Pulldown",
+          "Wide-Grip Lat Pulldown",
+          "Underhand-Grip Seated Cable Row",
+          "Single-Arm Dumbbell Row",
+          "Chest-Supported Row",
+          "Assisted Pull-Up",
+          "Face Pull"
+        ];
+      }
+      if (/shoulder|overhead|lateral|ohp|어깨|레터럴/.test(n)) {
+        return [
+          "Seated Dumbbell Shoulder Press",
+          "Machine Shoulder Press",
+          "Cable Lateral Raise",
+          "Dumbbell Lateral Raise",
+          "Rear Delt Fly Machine",
+          "Face Pull"
+        ];
+      }
+      if (/squat|leg|hip|dead|lunge|하체|스쿼트|데드|레그/.test(n)) {
+        return [
+          "Leg Press",
+          "Hack Squat",
+          "Goblet Squat",
+          "Bulgarian Split Squat",
+          "Romanian Deadlift",
+          "Leg Extension",
+          "Leg Curl",
+          "Hip Thrust"
+        ];
+      }
+      if (/curl|triceps|biceps|kickback|pushdown|팔|이두|삼두/.test(n)) {
+        return [
+          "Cable Rope Triceps Pushdown",
+          "Overhead Cable Triceps Extension",
+          "Lying Triceps Extension",
+          "Barbell Biceps Curl",
+          "Incline Dumbbell Curl",
+          "Dumbbell Hammer Curl"
+        ];
+      }
+      return [
+        "Dumbbell Pullover",
+        "Cable Crossover",
+        "Incline Dumbbell Fly",
+        "Leg Press",
+        "Seated Cable Row",
+        "Dumbbell Lateral Raise"
+      ];
+    }
+
+    let swapTargetCtx = null;
+
+    function openSwapSheet(weekKey, dayIdx, exIdx, origName) {
+      swapTargetCtx = { weekKey, dayIdx, exIdx, origName };
+      const curSwap = getSwappedExName(weekKey, dayIdx, exIdx);
+      const origEl = document.getElementById("swap-orig-name");
+      const inputEl = document.getElementById("swap-custom-input");
+      const resetBtn = document.getElementById("swap-reset-btn");
+      const gridEl = document.getElementById("swap-chip-grid");
+      if (!origEl || !inputEl || !resetBtn || !gridEl) return;
+
+      origEl.textContent = origName;
+      inputEl.value = curSwap || "";
+      resetBtn.style.display = curSwap ? "block" : "none";
+
+      gridEl.innerHTML = "";
+      const curNorm = baseExName(curSwap || origName).toLowerCase();
+      getSwapSuggestions(origName).forEach(opt => {
+        if (opt.toLowerCase() === curNorm && !curSwap) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "swap-chip";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          setSwappedExName(weekKey, dayIdx, exIdx, opt);
+          closeSwapSheet();
+          renderAll();
+        });
+        gridEl.appendChild(btn);
+      });
+
+      document.getElementById("sheet-swap").classList.add("open");
+      setTimeout(() => { try { inputEl.focus(); } catch (_) {} }, 120);
+    }
+
+    function closeSwapSheet() {
+      const sheet = document.getElementById("sheet-swap");
+      if (sheet) sheet.classList.remove("open");
+      swapTargetCtx = null;
+    }
+
     function roundStep(val, step) {
       const s = step || 1;
       const r = Math.round(val / s) * s;
@@ -3319,6 +3573,9 @@
       "Underhand-Grip Seated Cable Row": { lift: "dead", ratio: 0.36, step: 2.5 },
       "Single-Arm Dumbbell Row": { lift: "bench", ratio: 0.32, step: 1, perHand: true },
       "Dumbbell Pullover / Straight-Arm Pulldown": { lift: "dead", ratio: 0.18, step: 1 },
+      "Dumbbell Pullover": { lift: "dead", ratio: 0.18, step: 1 },
+      "덤벨 풀오버": { lift: "dead", ratio: 0.18, step: 1 },
+      "덤벨 풀 오버": { lift: "dead", ratio: 0.18, step: 1 },
       "Rear Delt Fly Machine": { lift: "ohp", ratio: 0.45, step: 2.5 },
       // Biceps / Core
       "Barbell Biceps Curl": { lift: "bench", ratio: 0.30, step: 1 },
@@ -3363,7 +3620,8 @@
         for (let dIdx = startD; dIdx >= 0; dIdx--) {
           const exList = (days[dIdx] && days[dIdx].exercises) || [];
           for (let eIdx = exList.length - 1; eIdx >= 0; eIdx--) {
-            if (baseExName(exList[eIdx].name) !== targetBase) continue;
+            const effName = getEffectiveExName(wk.key, dIdx, eIdx, exList[eIdx].name);
+            if (baseExName(effName) !== targetBase) continue;
             const key = `${prefix}log_${wk.key}_${dIdx}_${eIdx}`;
             let obj = null;
             try { obj = JSON.parse(localStorage.getItem(key)); } catch (_) {}
@@ -3626,7 +3884,10 @@
         doneSets += exDoneCount;
         const isAllDone = workTotal > 0 && exDoneCount >= workTotal;
 
-        const target = getTargetWeight(ex.name);
+        const effectiveName = getEffectiveExName(currentWeek, currentDayIdx, exIdx, ex.name);
+        const isSwapped = effectiveName !== ex.name;
+        const exForGuide = isSwapped ? Object.assign({}, ex, { name: effectiveName }) : ex;
+        const target = getTargetWeight(effectiveName);
 
         const card = document.createElement("div");
         card.className = "ex-card" + (isAllDone ? " all-done" : "");
@@ -3637,23 +3898,33 @@
         const left = document.createElement("div");
         const tags = [];
         if (target) tags.push('<span class="tag main">메인</span>');
+        if (isSwapped) tags.push('<span class="tag swapped">변경됨</span>');
         if (warmupIndices.length > 0) tags.push(`<span class="tag warmup-tag">웜업 ${warmupDoneCount}/${warmupIndices.length}</span>`);
         if (isAllDone) tags.push('<span class="tag done">완료</span>');
 
-        const est = !target ? getEstimatedWeight(ex.name) : null;
-        const prevLog = getPrevExLog(currentWeek, currentDayIdx, ex.name);
+        const est = !target ? getEstimatedWeight(effectiveName) : null;
+        const prevLog = getPrevExLog(currentWeek, currentDayIdx, effectiveName);
 
+        const escText = (s) => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
         left.innerHTML = `
           <div class="ex-name-row">
-            <span class="ex-name">${ex.name}</span>
+            <span class="ex-name">${escText(effectiveName)}</span>
+            <button type="button" class="ex-swap-btn" aria-label="${escText(effectiveName)} 운동 변경">⇄ 변경</button>
             ${tags.join("")}
           </div>
+          ${isSwapped ? `<div class="ex-orig-note">원래 운동: ${escText(ex.name)}</div>` : ""}
           <div class="ex-spec">
             <span>본세트 ${workTotal}세트 × ${ex.reps}회</span>
             ${ex.rir ? `<span>RIR ${ex.rir}</span>` : ""}
           </div>
           ${prevLog ? `<div class="prev-log-chip"><strong>지난 기록 (${prevLog.weekLabel} ${prevLog.dayLabel})</strong><span>${prevLog.summary}</span></div>` : ""}
         `;
+        const swapBtn = left.querySelector(".ex-swap-btn");
+        if (swapBtn) {
+          swapBtn.addEventListener("click", () => {
+            openSwapSheet(currentWeek, currentDayIdx, exIdx, ex.name);
+          });
+        }
         top.appendChild(left);
 
         if (target) {
@@ -3687,7 +3958,7 @@
 
         const guideEl = document.createElement("div");
         const updateGuideUI = (curSets, curRows) => {
-          const g = buildNextSetGuide(ex, curSets, curRows);
+          const g = buildNextSetGuide(exForGuide, curSets, curRows);
           guideEl.className = "guide-banner" + (g.tone !== "idle" ? " " + g.tone : "");
           guideEl.innerHTML = `<div class="guide-banner-text"><span class="guide-banner-title">${g.title}</span>${g.msg}</div>`;
         };
@@ -4265,6 +4536,45 @@
     document.getElementById("close-1rm").addEventListener("click", () => {
       document.getElementById("sheet-1rm").classList.remove("open");
     });
+    const sheetSwapEl = document.getElementById("sheet-swap");
+    const closeSwapEl = document.getElementById("close-swap");
+    const swapApplyEl = document.getElementById("swap-apply-btn");
+    const swapResetEl = document.getElementById("swap-reset-btn");
+    const swapInputEl = document.getElementById("swap-custom-input");
+    if (closeSwapEl) closeSwapEl.addEventListener("click", closeSwapSheet);
+    if (sheetSwapEl) {
+      sheetSwapEl.addEventListener("click", (e) => {
+        if (e.target === sheetSwapEl) closeSwapSheet();
+      });
+    }
+    const applySwapFromInput = () => {
+      if (!swapTargetCtx || !swapInputEl) return;
+      const val = swapInputEl.value.trim();
+      if (!val) {
+        swapInputEl.focus();
+        return;
+      }
+      setSwappedExName(swapTargetCtx.weekKey, swapTargetCtx.dayIdx, swapTargetCtx.exIdx, val);
+      closeSwapSheet();
+      renderAll();
+    };
+    if (swapApplyEl) swapApplyEl.addEventListener("click", applySwapFromInput);
+    if (swapInputEl) {
+      swapInputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          applySwapFromInput();
+        }
+      });
+    }
+    if (swapResetEl) {
+      swapResetEl.addEventListener("click", () => {
+        if (!swapTargetCtx) return;
+        setSwappedExName(swapTargetCtx.weekKey, swapTargetCtx.dayIdx, swapTargetCtx.exIdx, "");
+        closeSwapSheet();
+        renderAll();
+      });
+    }
     const btnGuideEl = document.getElementById("btn-guide");
     if (btnGuideEl) {
       btnGuideEl.addEventListener("click", () => {
@@ -4347,8 +4657,9 @@
         });
 
         if (exDone > 0) {
+          const effName = getEffectiveExName(currentWeek, currentDayIdx, exIdx, ex.name);
           exStats.push({
-            name: ex.name,
+            name: effName !== ex.name ? `${effName} (원래: ${ex.name})` : ex.name,
             done: exDone,
             total: ex.sets,
             vol: Math.round(exVol),
