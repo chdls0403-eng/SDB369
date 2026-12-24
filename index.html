@@ -3358,7 +3358,7 @@
 
       for (let wIdx = curWIdx; wIdx >= 0; wIdx--) {
         const wk = WEEKS[wIdx];
-        const days = DATA[wk.key] || [];
+        const days = PROGRAM[wk.key] || [];
         const startD = (wIdx === curWIdx) ? (curDayIdx - 1) : (days.length - 1);
         for (let dIdx = startD; dIdx >= 0; dIdx--) {
           const exList = (days[dIdx] && days[dIdx].exercises) || [];

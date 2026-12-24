@@ -1,4 +1,4 @@
-const CACHE = "gm369-v8";
+const CACHE = "gm369-v9";
 const ASSETS = [
   "./",
   "./index.html",
